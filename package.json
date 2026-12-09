@@ -1,0 +1,64 @@
+{
+  "name": "n8n-nodes-malibu",
+  "version": "0.1.0",
+  "description": "Official n8n community node for Malibu (52+ uncensored, Intel TDX / NVIDIA TEE, and frontier AI models via https://api.malibu.tech/v1)",
+  "license": "MIT",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "malibu",
+    "ai",
+    "llm",
+    "openai-compatible",
+    "uncensored",
+    "tee"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/MalibuApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/MalibuChatModel/MalibuChatModel.node.js",
+      "dist/nodes/Malibu/Malibu.node.js"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malibu-integrations/n8n-nodes-malibu.git"
+  },
+  "homepage": "https://malibu.tech/console/keys/?ref=ghn8n",
+  "bugs": {
+    "url": "https://github.com/malibu-integrations/n8n-nodes-malibu/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "test": "node --test test/malibu-nodes.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@langchain/openai": "^1.4.4"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "n8n-workflow": "^3.5.2",
+    "typescript": "^7.0.2"
+  }
+}
